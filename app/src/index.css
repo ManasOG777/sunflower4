@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 48 100% 97%;
+    --foreground: 30 30% 25%;
+    --card: 48 100% 97%;
+    --card-foreground: 30 30% 25%;
+    --popover: 48 100% 97%;
+    --popover-foreground: 30 30% 25%;
+    --primary: 45 100% 50%;
+    --primary-foreground: 30 30% 15%;
+    --secondary: 45 60% 90%;
+    --secondary-foreground: 30 30% 25%;
+    --muted: 45 30% 92%;
+    --muted-foreground: 30 20% 45%;
+    --accent: 45 100% 50%;
+    --accent-foreground: 30 30% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 45 30% 85%;
+    --input: 45 30% 85%;
+    --ring: 45 100% 50%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-sunflower-cream text-sunflower-deep font-lato antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #FFD700 0%, #B8860B 50%, #FFD700 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .bg-gradient-golden {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 193, 7, 0.05) 100%);
+  }
+  
+  .glass-card {
+    background: rgba(255, 248, 225, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+  }
+  
+  .photo-placeholder {
+    @apply relative overflow-hidden rounded-2xl bg-gradient-to-br from-sunflower-cream to-sunflower-yellow/20 border-2 border-dashed border-sunflower-gold/40 flex items-center justify-center;
+  }
+  
+  .photo-placeholder::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-transparent via-sunflower-gold/5 to-transparent;
+  }
+  
+  .poetic-text {
+    @apply font-playfair italic text-sunflower-deep/90 leading-relaxed;
+  }
+  
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 xl:px-16 2xl:px-24;
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+  .animation-delay-800 {
+    animation-delay: 800ms;
+  }
+  .animation-delay-1000 {
+    animation-delay: 1000ms;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8E1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FFD700, #B8860B);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FFC107, #FFD700);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(255, 215, 0, 0.3);
+  color: #5D4037;
+}
